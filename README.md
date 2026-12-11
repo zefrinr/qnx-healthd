@@ -96,6 +96,21 @@ cat /dev/health
 `healthctl` commands: `status`, `watch [seconds]`, `restart <sensor>`,
 `stall <sensor>`, `reset`.
 
+For a full walkthrough — SDP install, QEMU image, sshd fixes, the
+resource-manager code step by step, and baking healthd into the
+system image so it starts at boot — see the
+[codelab](docs/codelab.md).
+
+## Boot integration
+
+healthd is baked into the mkqnximage system partition
+(`system_files.custom`: `bin/healthd`, `bin/healthctl`) and started
+from `post_start.custom`, so `/dev/health` exists from a clean boot
+with no manual deploy. Verified: after an image rebuild (which wipes
+guest `/data`), `cat /dev/health` answers and the
+stall → STALE → RESTARTING → OK cycle works via
+`/system/bin/healthctl`.
+
 ## Files
 
 | File         | What it is                                              |
